@@ -1,0 +1,88 @@
+[compatibility]
+# Locked baseline version from local DSPy checkout; update intentionally.
+required_dspy_version = "3.1.2"
+required_builtin_tools = ["llm_query", "llm_query_batched", "SUBMIT", "print"]
+required_rlm_constructor_args = [
+  "signature",
+  "max_iterations",
+  "max_llm_calls",
+  "max_output_chars",
+  "verbose",
+  "tools",
+  "sub_lm",
+  "interpreter",
+]
+
+[run]
+signature = "context, query -> answer"
+sync_only = true
+recursion_max_depth = 1
+run_timeout_seconds = 120
+iteration_timeout_seconds = 20
+artifacts_root = "program/artifacts"
+retention_policy = "keep_all"
+
+[dspy.primary]
+# Non-free Kimi K2 SKU; update if your account uses a different exact ID.
+model = "openrouter/moonshotai/kimi-k2"
+model_type = "chat"
+temperature = 1.0
+max_tokens = ""
+cache = true
+num_retries = 3
+provider = "auto"
+
+[dspy.sub_lm]
+enabled = true
+# Same family as primary for v1.
+model = "openrouter/moonshotai/kimi-k2"
+model_type = "chat"
+temperature = 1.0
+max_tokens = ""
+cache = true
+num_retries = 3
+provider = "auto"
+
+[dspy.settings]
+async_max_workers = 4
+disable_history = false
+track_usage = true
+num_threads = 4
+max_errors = 5
+max_history_size = 5000
+max_trace_size = 2000
+allow_tool_async_sync_conversion = false
+
+[dspy.cache]
+enable_disk_cache = true
+enable_memory_cache = true
+disk_cache_dir = ".dspy_cache"
+disk_size_limit_bytes = 5368709120
+memory_max_entries = 50000
+
+[rlm]
+max_iterations = 6
+max_llm_calls = 12
+max_output_chars = 20000
+verbose = true
+termination_policy = "extract_on_max_iterations"
+
+[termination]
+reason_codes = [
+  "submit_success",
+  "max_iterations_extract",
+  "llm_call_budget",
+  "interpreter_error",
+  "type_error",
+  "timeout",
+  "cancelled",
+]
+
+[sandbox]
+# Leave empty to auto-resolve deno from PATH or ~/.deno/bin.
+deno_command = []
+enable_read_paths = ["C:/Users/franc/node_modules"]
+enable_write_paths = []
+enable_env_vars = []
+enable_network_access = []
+sync_files = true

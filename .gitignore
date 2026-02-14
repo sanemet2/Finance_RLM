@@ -1,0 +1,25 @@
+# Keep local DSPy checkout out of this repo
+dspy/
+
+# Secrets
+.env
+**/.env
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Local runtime/cache outputs
+.dspy_cache/
+artifacts/
+program/artifacts/
+
+# OS/editor noise
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
